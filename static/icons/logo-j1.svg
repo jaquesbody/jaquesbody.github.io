@@ -1,13 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" fill="currentColor" style="color:#0eda29">
-
-<g transform="translate(-952.837 -203.702) scale(1.009615)">
-<defs>
-<clipPath id="clb56qkt"><rect x="0" y="0" width="3550" height="765.5"/></clipPath>
-<clipPath id="clb56qkb"><rect x="0" y="765.5" width="3550" height="1234.5"/></clipPath>
-</defs>
-<g clip-path="url(#clb56qkb)"><text x="1000" y="1000" font-family="Ubuntu Mono" font-weight="bold" font-size="1000" fill="currentColor" stroke="currentColor" stroke-width="30" stroke-linejoin="miter" stroke-linecap="butt">J</text></g>
-<g clip-path="url(#clb56qkt)" transform="translate(50 0)"><text x="1000" y="1000" font-family="Ubuntu Mono" font-weight="bold" font-size="1000" fill="currentColor" stroke="currentColor" stroke-width="30" stroke-linejoin="miter" stroke-linecap="butt">J</text></g>
-<text x="1500" y="1000" font-family="Ubuntu Mono" font-weight="bold" font-size="1000" fill="currentColor" stroke="currentColor" stroke-width="30" stroke-linejoin="miter" stroke-linecap="butt">:</text>
-
-</g>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1000"
+   height="1000"
+   viewBox="0 0 1000 1000"
+   fill="currentColor"
+   style="color:#0eda29"
+   version="1.1"
+   id="svg4"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs4" />
+  <g
+     transform="translate(-952.837 -203.702) scale(1.009615)"
+     id="g4">
+    <defs
+       id="defs2">
+      <clipPath
+         id="ctel87zt">
+        <rect
+           x="0"
+           y="0"
+           width="3550"
+           height="765.5"
+           id="rect1" />
+      </clipPath>
+      <clipPath
+         id="ctel87zb">
+        <rect
+           x="0"
+           y="765.5"
+           width="3550"
+           height="1234.5"
+           id="rect2" />
+      </clipPath>
+    </defs>
+    <g
+       clip-path="url(#ctel87zb)"
+       id="g2">
+      <path
+         d="m 1438,793 q 0,45 -12,85 -11,40 -38,70 -26,30 -68,48 -42,17 -102,17 -63,0 -105,-16 -42,-16 -71,-39 l 47,-98 q 25,16 55,31 31,15 63,15 48,0 77,-25 30,-26 30,-95 V 483 H 1107 V 381 h 331 z"
+         id="text2"
+         style="font-weight:bold;font-size:1000px;font-family:'Ubuntu Mono';stroke:#0eda29;stroke-width:30"
+         aria-label="J" />
+    </g>
+    <g
+       clip-path="url(#ctel87zt)"
+       transform="translate(50 0)"
+       id="g3">
+      <path
+         d="m 1438,793 q 0,45 -12,85 -11,40 -38,70 -26,30 -68,48 -42,17 -102,17 -63,0 -105,-16 -42,-16 -71,-39 l 47,-98 q 25,16 55,31 31,15 63,15 48,0 77,-25 30,-26 30,-95 V 483 H 1107 V 381 h 331 z"
+         id="text3"
+         style="font-weight:bold;font-size:1000px;font-family:'Ubuntu Mono';stroke:#0eda29;stroke-width:30"
+         aria-label="J" />
+    </g>
+    <path
+       d="m 1840,921 q 0,44 -27,67 -27,23 -62,23 -18,0 -34,-6 -16,-6 -29,-17 -12,-12 -20,-28 -7,-17 -7,-39 0,-21 7,-37 8,-17 20,-28 13,-11 29,-17 16,-6 34,-6 35,0 62,23 27,23 27,65 z m 0,-303 q 0,44 -27,67 -27,23 -62,23 -18,0 -34,-6 -16,-6 -29,-17 -12,-12 -20,-28 -7,-17 -7,-39 0,-21 7,-37 8,-17 20,-28 13,-11 29,-17 16,-6 34,-6 35,0 62,23 27,23 27,65 z"
+       id="text4"
+       style="font-weight:bold;font-size:1000px;font-family:'Ubuntu Mono';stroke:#0eda29;stroke-width:30"
+       aria-label=":" />
+  </g>
 </svg>

@@ -48,6 +48,13 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      - name: Fetch the self-hosted fonts
+        run: |
+          mkdir -p static/fonts
+          base=https://raw.githubusercontent.com/rsms/inter/v4.0
+          curl -sSL -o static/fonts/inter-regular.woff2 $base/docs/font-files/Inter-Regular.woff2
+          curl -sSL -o static/fonts/inter-bold.woff2 $base/docs/font-files/Inter-Bold.woff2
+          curl -sSL -o static/fonts/OFL.txt $base/LICENSE.txt
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
