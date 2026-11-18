@@ -38,6 +38,17 @@
   max-width: 36rem;
 }
 
+/* Sits under the headline and answers the question it leaves open: by what
+   standard. Muted and small, so the accent underline stays the only colour
+   in the hero. */
+.hero-strap {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--text-secondary);
+  max-width: 36rem;
+}
+
 /* Projects section */
 .projects {
   padding-block: var(--space-8);
