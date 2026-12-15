@@ -1,6 +1,7 @@
 ---
 title: Sorted
 layout: about
+aliases: ["/projects/bill-smart/"]
 description: Easily check and track your spending, saving and bills — a local-first finance tracker for desktop, browser and Android.
 ---
 
