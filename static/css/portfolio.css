@@ -195,6 +195,15 @@
   padding-block: var(--space-8);
 }
 
+.about-body h1,
+.about-body h2,
+.about-body h3,
+.about-body h4,
+.about-body h5,
+.about-body h6 {
+  color: var(--text-primary);
+}
+
 .about-body p {
   font-size: var(--text-base);
   line-height: var(--leading-body);
@@ -211,6 +220,7 @@
 
 .about-body li {
   margin-bottom: 0.3em;
+  color: var(--text-secondary);
 }
 
 /* Full-width media with breathing room */

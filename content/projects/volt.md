@@ -6,7 +6,10 @@ description: "A private, self-hosted games room for up to ten kids: one Node pro
 
 # Volt
 
-A private, self-hosted games room for up to ten kids: one link, a handle, a chat and a shelf of games. It runs on an old laptop at home, on the same wifi as the kids who use it.
+**A private games room for up to ten kids, built at home.**<br>
+November 2026 · solo project · private, self-hosted
+
+One link, a handle, a chat and a shelf of games. It runs on an old laptop at home, on the same wifi as the kids who use it.
 
 Volt is a private gaming server, so you can't access it without a code.
 

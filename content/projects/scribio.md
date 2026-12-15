@@ -6,9 +6,8 @@ description: "Text to speech for an Android phone, built on the phone. Turn a li
 
 # Scribio
 
-**Text to speech for an Android phone, built on the phone.**
-
-*December 2026 · solo project · MIT · available in the Omalauncher store*
+**Text to speech for an Android phone, built on the phone.**<br>
+December 2026 · solo project · MIT · available in the Omalauncher store
 
 Scribio turns written text into audio. It takes a link, a PDF, a photograph of a page, a YouTube video with captions, an X post or thread, a DOCX or EPUB, or text you paste in. What comes out is a recording you can play, queue, bookmark and export.
 
@@ -104,10 +103,6 @@ The library is one JSON file and a folder per document. A lock file keeps the in
 ## Testing
 
 There are no unit tests. Extraction is the part most likely to break when a site changes, and the part a fixture-based suite would cover best. I tested by using the app daily, which found real bugs but is not the same thing.
-
-## In use
-
-The library on my phone holds 29 documents: 21 web pages, four PDFs, one X thread, two pasted texts and a Markdown file. At the time of writing they come to about 790,000 words, or 85 hours of audio. Three of them are books of around 20 hours, or roughly 1,400 parts each. They build unattended.
 
 ## Limits and what I'd change
 
