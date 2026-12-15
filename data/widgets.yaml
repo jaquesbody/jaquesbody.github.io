@@ -12,9 +12,9 @@
     - Track hours worked, holiday balance and time accrued over the week, and project the week ahead.
     - Set the average working week, Saturday and Sunday hours, lunch break and holiday allowance in settings. Holidays and sick days are logged on a month calendar, and the balance is adjusted to the quarter day.
   shots:
-    - src: /projects/omarchy-widgets/timesheet-week-dec26.jpg
+    - src: /projects/omarchy-widgets/timesheet-week-full-dec26.jpg
       alt: TIMESHEET week view with editable start and finish times for each day, and the running difference against the average day
-    - src: /projects/omarchy-widgets/timesheet-settings-dec26.jpg
+    - src: /projects/omarchy-widgets/timesheet-settings-full-dec26.jpg
       alt: TIMESHEET settings for the average week, the default lunch break and the holiday allowance
 
 - name: opencode burn
