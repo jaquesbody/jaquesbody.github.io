@@ -14,8 +14,10 @@
       --accent-muted: rgba(14, 218, 41, 0.12);
     }
   </style>
-  <link rel="stylesheet" href="/css/main.css">
-  <link rel="stylesheet" href="/css/portfolio.css">
+  {{ $main := os.Stat "static/css/main.css" }}
+  {{ $port := os.Stat "static/css/portfolio.css" }}
+  <link rel="stylesheet" href="/css/main.css?v={{ $main.ModTime.Unix }}">
+  <link rel="stylesheet" href="/css/portfolio.css?v={{ $port.ModTime.Unix }}">
 </head>
 <body>
   <header class="site-header">

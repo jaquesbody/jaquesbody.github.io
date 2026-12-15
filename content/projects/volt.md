@@ -8,7 +8,7 @@ description: "A private, self hosted gaming room for up to ten kids: chat with m
 
 A private, self hosted gaming room for up to ten kids. They can chat with mates, play a selection of games and use AI to build their own. Passcode protected, with no accounts, no email and no third party.
 
-The room is not public. It holds ten children, so there is no link here.
+Volt is a private gaming server, so you can't access it without a code.
 
 <figure class="project-shot"><img src="/projects/volt/shelf.jpg" alt="The Volt shelf: game categories, a Make Your Own Game button and tiles for Scribble, Couchcade, BombParty, Gartic Phone, Skribbl, Codenames, Sketchful and Shell Shockers"></figure>
 
