@@ -10,13 +10,13 @@ A private, self hosted gaming room for up to ten kids. They can chat with mates,
 
 The room is not public. It holds ten children, so there is no link here.
 
-<img class="project-shot" src="/projects/volt/shelf.jpg" alt="The Volt shelf: game categories, a Make Your Own Game button and tiles for Scribble, Couchcade, BombParty, Gartic Phone, Skribbl, Codenames, Sketchful and Shell Shockers">
+<figure class="project-shot"><img src="/projects/volt/shelf.jpg" alt="The Volt shelf: game categories, a Make Your Own Game button and tiles for Scribble, Couchcade, BombParty, Gartic Phone, Skribbl, Codenames, Sketchful and Shell Shockers"></figure>
 
 ## The problem it solved
 
 The kids love their games consoles, phones and computers. They just did not have somewhere private where all of them could hang out, play and chat online, where everyone was in at once. No accounts, no email signup and no platform in the middle. The issue was not a shortage of games, it was having a space they could call their own.
 
-<img class="project-shot" src="/projects/volt/avatar.jpg" alt="Choosing an avatar and colour theme in Volt, with no account and no email">
+<figure class="project-shot"><img src="/projects/volt/avatar.jpg" alt="Choosing an avatar and colour theme in Volt, with no account and no email"></figure>
 
 ## How it works
 
@@ -25,13 +25,13 @@ The kids love their games consoles, phones and computers. They just did not have
 - **The games**: every tile opens the same shared session with the kid's handle already on it, so there is no second lobby and nothing more to configure. Single player puzzles, two player board games and multiplayer classics.
 - **The host**: an i7 laptop with 16GB of RAM that stays on, running one Node process as a systemd user unit. Tailscale Funnel puts it online without port forwarding. It comes back 14 seconds after a reboot with nobody logged in.
 
-<img class="project-shot" src="/projects/volt/join.jpg" alt="The join screen: a QR code, a six character code and the time left before it resets">
+<figure class="project-shot"><img src="/projects/volt/join.jpg" alt="The join screen: a QR code, a six character code and the time left before it resets"></figure>
 
 ## Make your own game
 
 A short form asks for a name, what you do, how the game ends and how you play it. AI turns the answers into a playable game, and it lands on the shelf like every other tile.
 
-<img class="project-shot" src="/projects/volt/make-a-game.jpg" alt="The Make Your Own Game form: name, what you do, how the game ends and how you play it">
+<figure class="project-shot"><img src="/projects/volt/make-a-game.jpg" alt="The Make Your Own Game form: name, what you do, how the game ends and how you play it"></figure>
 
 ## What it taught
 
