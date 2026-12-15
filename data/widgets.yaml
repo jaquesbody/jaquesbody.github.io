@@ -1,0 +1,57 @@
+# The widget list rendered on /projects/omarchy-widgets and counted on the
+# home page card. Add or remove an entry here and both numbers follow.
+
+- name: TIMESHEET
+  summary: record when you work, track your holidays and time you accrue
+  thumb: /projects/omarchy-widgets/timesheet-thumb.jpg
+  thumbAlt: TIMESHEET widget showing hours worked and holiday balance
+  source: https://github.com/SimonSchubert/omarchy-widgets/tree/main/widgets/jaquesbody/timesheet
+  sourceLabel: widgets/jaquesbody/timesheet
+  points:
+    - Clock in and out, set default start and finish times, and set a lunch break. Timings can be changed on the home screen or edited later.
+    - Track hours worked, holiday balance and time accrued over the week, and project the week ahead.
+    - Set the average working week, Saturday and Sunday hours, lunch break and holiday allowance in settings. Holidays and sick days are logged on a month calendar, and the balance is adjusted to the quarter day.
+  shots:
+    - src: /projects/omarchy-widgets/timesheet-week.jpg
+      alt: TIMESHEET week view with editable start and finish times for each day, and the running difference against the average day
+    - src: /projects/omarchy-widgets/timesheet-settings.jpg
+      alt: TIMESHEET settings for the average week, the default lunch break and the holiday allowance
+
+- name: opencode burn
+  summary: at a glance see how your opencode usage is going across multiple devices
+  thumb: /projects/omarchy-widgets/opencode-burn-widget.jpg
+  thumbAlt: opencode burn widget showing today's usage
+  source: https://github.com/SimonSchubert/omarchy-widgets/tree/main/widgets/jaquesbody/opencode-burn
+  sourceLabel: widgets/jaquesbody/opencode-burn
+  points:
+    - A 2×2 tile showing today's requests, the rolling five-hour window and paid model usage, with a verdict and a FREE / $ meter switch.
+    - Per-model requests and tokens, a chart split by machine, and paid balance and spend over 24h, 7d, 30d or all time. The balance can be shown in sats or in GBP, USD or EUR.
+    - "Three notifications: free daily, free window and paid low. The meter switch does not move sessions or change OpenCode's config."
+  shots:
+    - src: /projects/omarchy-widgets/opencode-burn-widget.jpg
+      alt: opencode burn widget showing 98% usage and a slow down prompt
+    - src: /projects/omarchy-widgets/opencode-burn-overview.jpg
+      alt: opencode burn overview with requests used, 5-hour limits and per-model usage
+    - src: /projects/omarchy-widgets/opencode-burn-devices.jpg
+      alt: opencode burn device pairing screen
+    - src: /projects/omarchy-widgets/opencode-burn-desktop.png
+      alt: opencode burn widget on the Omarchy desktop bar
+      wide: true
+
+- name: feed the agent
+  summary: feed it a note, an idea, a todo or a bug fix and your agent files it
+  thumb: /projects/omarchy-widgets/feed-the-agent-thumb.jpg
+  thumbAlt: feed the agent tile on the Omalauncher home screen
+  source: https://github.com/SimonSchubert/omarchy-widgets/tree/main/widgets/jaquesbody/feed-the-agent
+  sourceLabel: widgets/jaquesbody/feed-the-agent
+  points:
+    - A 6×1 tile that is a text field. Type a line or dictate it with Android's own speech recogniser, and it is written to a note file on the phone or in a folder you granted to Omalauncher, such as an Obsidian vault.
+    - The line lands under a section heading you choose, at the top or bottom of that list, with an optional date prefix. A `now` tag bumps a note to the front so the agent reads it first.
+    - The agent is a two-route HTTP contract, `GET /status` and `POST /drain`, running on your own desktop, server or phone. `sort` asks it to clear the inbox and run your rules; no model runs in the widget and no note is uploaded.
+  shots:
+    - src: /projects/omarchy-widgets/feed-the-agent-tile.jpg
+      alt: The feed the agent tile on the home screen, with sort, priority, dictation and settings buttons
+    - src: /projects/omarchy-widgets/feed-the-agent-setup.jpg
+      alt: feed the agent setup, with the agent address, the inbox file and the folder holding the agent's files
+    - src: /projects/omarchy-widgets/feed-the-agent-notes.jpg
+      alt: feed the agent note list, the now priority tag, the format written to the file and the notification switches

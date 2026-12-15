@@ -1,0 +1,30 @@
+{{- /* Renders data/widgets.yaml as collapsible widget panels. The home page
+       card counts the same file, so the number and the panels cannot drift. */ -}}
+<div class="widget-sections">
+{{- range site.Data.widgets }}
+<details class="widget-section">
+<summary>
+  <img class="widget-section__thumb" src="{{ .thumb }}" alt="{{ .thumbAlt }}">
+  <span class="widget-section__text">
+    <span class="widget-section__title">{{ .name }}</span>
+    <span class="widget-section__sub">{{ .summary }}</span>
+  </span>
+</summary>
+
+<ul>
+{{- range .points }}
+  <li>{{ . | markdownify }}</li>
+{{- end }}
+</ul>
+
+<p><strong>Source:</strong> <a href="{{ .source }}">{{ .sourceLabel }} on GitHub →</a></p>
+
+<div class="widget-shots">
+{{- range .shots }}
+  <img{{ if .wide }} class="wide"{{ end }} src="{{ .src }}" alt="{{ .alt }}">
+{{- end }}
+</div>
+
+</details>
+{{- end }}
+</div>
