@@ -12,6 +12,12 @@ Only available on Omalauncher Android (OWL) running Arch Linux.
 
 Not published yet. It runs on my phone.
 
+## Why it exists
+
+Those long threads, books you download and research articles that gather digital dust. It needed to be simple, quick and familiar to turn them into audio and play them.
+
+Copy, paste, turn written words into quality audio, play.
+
 <video width="320" controls preload="metadata" playsinline style="max-width:100%;height:auto">
   <source src="/projects/scribio/scribio.mp4" type="video/mp4">
   Your browser does not support the video tag. <a href="/projects/scribio/scribio.mp4">Download the clip</a>.
@@ -22,9 +28,3 @@ Not published yet. It runs on my phone.
   <img src="/projects/scribio/settings.jpg" alt="Scribio settings: voice, natural or offline speech, auto play, scanned PDFs and words to exclude">
   <img src="/projects/scribio/transcript.jpg" alt="Following the text while the audio plays, with the transcript scrolling in time">
 </div>
-
-## Why it exists
-
-Those long threads, books you download and research articles that gather digital dust. It needed to be simple, quick and familiar to turn them into audio and play them.
-
-Copy, paste, turn written words into quality audio, play.
