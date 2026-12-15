@@ -2,26 +2,43 @@
 title: Sorted
 layout: about
 aliases: ["/projects/bill-smart/"]
-description: Easily check and track your spending, saving and bills — a local-first finance tracker for desktop, browser and Android.
+description: "A local-first finance tracker for desktop, browser and Android: spending, bills and savings on your device. No backend, no cloud, no login."
 ---
 
 # Sorted
 
-A local-first finance tracker — spending, bills and savings in one dark, tidy app. **No backend, no cloud, no login**: everything lives in your device's local storage (IndexedDB) and leaves it only when you export it yourself.
+**A local-first finance tracker for desktop, browser and Android.**<br>
+2026 · solo project · MIT · shipped
 
-[**Launch Sorted →**](/sorted) · [Source on GitHub](https://github.com/jaquesbody/sorted)
+Sorted keeps spending, bills and savings in one dark app. There is no backend, no cloud and no login: the data lives in IndexedDB on the device and leaves only when exported, synced to a destination you choose, or sent to an AI provider you connect.
 
-## What you get
+[**Launch Sorted →**](/sorted) · [Android APK](https://github.com/jaquesbody/sorted/releases/latest) · [Source on GitHub](https://github.com/jaquesbody/sorted)
 
-- **Dashboard** — total money, what went where, bills due and savings progress for the month, plus a 6-month trend chart
-- **Spend** — itemised list with month navigation and status filters (all / confirmed / pending); the tick is what says the money has actually gone
-- **Bills Due** — due dates with overdue highlighting; mark one as paid and it stays in the list with the date you paid it, recurring bills rolling forward a month
-- **Savings** — accounts with balances, income, and goals with progress against target
-- **Reports** — spending, bills and savings by category, a forecast, and who spent what, scoped to all time, this month or this year
-- **Receipt OCR** — snap or upload a receipt (image or PDF) on the Spend or Bills form and the app pre-fills the title, amount and date for you to confirm
-- **People** — tag spend, bills and goals as somebody's and switch who's using the app; attribution on a shared device, not a login
-- **Export / import** — your whole dataset as JSON, CSV, text or a PDF
-- Runs in the browser, on the desktop as an Electron app, and on Android — where the six destinations sit in a bottom bar instead of a side rail
+## Why it exists
+
+Family finance is scattered across receipts, bills and memory. Spending goes untracked, savings targets drift and bills get missed. Sorted is built for use on a phone and a laptop at home, with no account and no server in the middle.
+
+The first version was a browser app. v2 is a rebuild as a Capacitor app for Android and an Electron app for desktop, using the same local data model.
+
+## How it works
+
+- **The tick.** A tick beside a spend entry is what says the money has actually gone. An unticked row is spending recorded but not yet made: it appears under Pending and counts towards no balance, report or history until ticked.
+- **Bills.** A paid bill stays in the list with the date it was paid and rolls forward a month. Deleting a repeating bill asks whether to delete this one or every month. Projected future bills are shown as forecasts and have no buttons.
+- **Limits.** A monthly ceiling can be set per category. The bar shows the share of the ceiling used, capped categories stay pinned to the Dashboard, and the warning share is chosen in Settings. Last month's leftover or overspend carries into the next month's limit.
+- **People.** Spend, bills and goals can be tagged by person. A PIN switches the active person; it is attribution on a shared device, not access control.
+- **Reports and export.** Spending, bills and savings can be filtered by all time, month or year, with a forecast, category totals and a who-spent-what chart. Export writes CSV, text or a PDF; the JSON backup is the only format Import reads back.
+- **Receipts.** A photo or PDF is read on the device with Tesseract.js and pdf.js. The form is prefilled with title, amount and date for confirmation.
+- **AI assistant.** Off until connected in Settings to a local or cloud provider with your own key. Before connecting it shows the full payload that would be sent: every entry, balance, category and person's name. The key stays out of backups, exports and sync.
+
+### Sync
+
+Sync writes one snapshot file, `sorted-sync.json`, and keeps it in step through one of three routes:
+
+- **Syncthing** uses a folder picked with Android's file picker.
+- **Cloud** uses a folder in a WebDAV drive you choose. This route is app-only; a browser cannot make the request the drive accepts.
+- **Network** uses a host running `tools/sync-host.mjs`, with a Wi-Fi address and a Tailscale address tried in parallel.
+
+Sync runs automatically 1.8 seconds after a change, when returning to the app and every 15 seconds while it is open. Before a snapshot replaces the local copy, the previous copy is kept with a Restore button.
 
 ## Screenshots
 
@@ -31,31 +48,28 @@ A local-first finance tracker — spending, bills and savings in one dark, tidy 
 
 ![Spend list with month navigation, filter chips, and the tick that says the money has gone](/projects/sorted/spend.png)
 
-## Run it
+## Tech stack
 
-### Desktop (Electron)
+- Vanilla HTML, CSS and JavaScript. No framework.
+- Electron for the desktop shell, Capacitor for Android, WebView on Android. IndexedDB stores the data; localStorage holds the theme, passcode hash and AI provider settings.
+- Zero runtime dependencies in the web app. Tesseract.js and pdf.js are vendored and loaded on demand when a receipt is picked. Capacitor LocalNotifications is the only native plugin.
+- Android reminders use inexact alarms, because exact alarms need their own permission and a reminder does not need to land on the minute.
+- No service worker in the browser build. There is a web manifest, so Chrome can install the app in its own window, but nothing is cached.
+- Build: `npm install` and `npm start` for Electron; `npm run sync:android` and Gradle for Android. The debug signing key is committed and pinned so an update installs over the previous build.
 
-```bash
-git clone https://github.com/jaquesbody/sorted.git
-cd sorted
-npm install
-npm start
-```
+## Problems and decisions
 
-### Browser
+- **Sync is a snapshot, not a record merge.** Deleting an entry erases it outright, with no tombstone. A record-level merge cannot tell a deletion from a row that never existed and would bring deleted rows back. With snapshots, absence travels. The cost is that if two devices change something before either syncs, one set is overwritten; keeping the previous copy makes that recoverable.
+- **Proton Drive is read-only for existing files.** Android's DocumentsProvider serves Proton documents read-only, so a file opened from the drive cannot be written back. The Cloud route stores the file in a folder and names Proton as not compatible; Google Drive and OneDrive are common choices, but the first sync is the test.
+- **Receipt reading was measured.** Four receipts with known answers were drawn at three tilts and read through the real pipeline. Results reached 12/12 on amounts, titles and dates, up from 10/12 and 9/12 on earlier runs. Images are scaled up before OCR because Tesseract needs text around 30px tall; at 12px decimal points and dates collapse.
+- **The Android bundle needed cleaning.** Capacitor copies `docs/` into the Android assets but does not remove files that have gone. `npm run sync:android` wipes the staged bundle first, otherwise every deleted screenshot stays in the APK.
 
-```bash
-python3 -m http.server --directory docs
-```
+## Testing
 
-### Android
+`npm test` runs a functional suite, not unit tests. It drives the real UI in headless Chromium, adds accounts, bills and goals, and asserts on what appears. It needs a static server for `docs/` on port 8141 and `chromedriver` on the PATH, and exits non-zero if any check fails. The suite lives in `tools/harness/`, with a README of the traps it has caught.
 
-[Download the Android APK →](https://github.com/jaquesbody/sorted/releases/latest) and sideload it — the same app in a WebView, fully offline, data on your phone. A new install starts empty and says what it does with your data, once, on the first screen. Rebuild with `npx cap sync android && cd android && ./gradlew assembleDebug` (needs JDK 21 and the Android SDK).
+## Limits and what I'd change
 
-## Tech
+The README and screenshots still describe the pre-2.103 interface. Sync is the main limit: one snapshot file is simple and keeps deletions deleted, but if two devices change something before either syncs, one set is overwritten. The browser build has no service worker, so installing it changes the window and icon, not whether it works offline.
 
-Vanilla HTML, CSS and JavaScript with an Electron shell, Capacitor for Android and IndexedDB for storage — no runtime dependencies.
-
-## Repo
-
-[View the source on GitHub →](https://github.com/jaquesbody/sorted) — MIT licensed.
+The next pass is a full project audit and a copy and screenshot refresh against the current release.

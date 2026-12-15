@@ -13,6 +13,8 @@ Scribio turns written text into audio. It takes a link, a PDF, a photograph of a
 
 Omalauncher is an Android launcher that also runs a small Arch Linux system. That Linux is where Scribio does its work, and where the app was built: 4 GB of RAM, no systemd, no Android SDK, no second machine. The constraint did more to shape the app than any choice of framework. It is a solo project: interface, helper, packaging and store submission.
 
+[Source on GitHub →](https://github.com/SimonSchubert/omarchy-widgets/tree/main/apps/jaquesbody/scribio)
+
 ## Why it exists
 
 Those long threads, books you download and research articles that gather digital dust. It needed to be simple, quick and familiar to turn them into audio and play them.
