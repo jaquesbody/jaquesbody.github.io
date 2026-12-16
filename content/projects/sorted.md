@@ -70,6 +70,6 @@ Sync runs automatically 1.8 seconds after a change, when returning to the app an
 
 ## Limits and what I'd change
 
-The README and screenshots still describe the pre-2.103 interface. Sync is the main limit: one snapshot file is simple and keeps deletions deleted, but if two devices change something before either syncs, one set is overwritten. The browser build has no service worker, so installing it changes the window and icon, not whether it works offline.
+The repository's README and screenshots still describe the pre-2.103 interface. Sync is the main limit: one snapshot file is simple and keeps deletions deleted, but if two devices change something before either syncs, one set is overwritten. The browser build has no service worker, so installing it changes the window and icon, not whether it works offline.
 
 The next pass is a full project audit and a copy and screenshot refresh against the current release.
