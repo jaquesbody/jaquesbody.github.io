@@ -42,11 +42,11 @@ Sync runs automatically 1.8 seconds after a change, when returning to the app an
 
 ## Screenshots
 
-![Sorted dashboard with total money, what went where, this month's bills and savings, and the monthly trend chart](/projects/sorted/dashboard.png)
+![Sorted dashboard with total money, what went where, this month's bills and savings, and the monthly trend chart](/projects/sorted/dashboard-dec26.png)
 
-![Bills — paid and upcoming, each counting down to its date](/projects/sorted/bills.png)
+![Bills — paid and upcoming, each counting down to its date](/projects/sorted/bills-dec26.png)
 
-![Spend list with month navigation, filter chips, and the tick that says the money has gone](/projects/sorted/spend.png)
+![Spend list with month navigation, filter chips, and the tick that says the money has gone](/projects/sorted/spend-dec26.png)
 
 ## Tech stack
 
