@@ -1,0 +1,1276 @@
+{
+  "schema": 1,
+  "note": "Curated public labels, summaries and skills live here. Run python3 scripts/cv_maps.py to update corpus-derived idea strengths, built links and generated fields from the vault.",
+  "ignored_sources": [
+    "projects/_ideas/spitball/iCan/_p1 prompt checklist.md",
+    "projects/_ideas/spitball/Flux Voice Bridge/audit.md",
+    "projects/_ideas/spitball/Flux Voice Bridge/voicebridge-agent-prompt.md",
+    "projects/_ideas/spitball/Vibe research.md",
+    "projects/_ideas/spitball/system_and_security/Security Review Checklist.md",
+    "projects/_ideas/spitball/Soul/skills concept.md",
+    "projects/_ideas/spitball/Soul/To do.md",
+    "projects/_ideas/next-level/X.md"
+  ],
+  "maps": [
+    {
+      "key": "skills",
+      "tab": "Skills",
+      "title": "Skills map",
+      "aria": "Skills map. A hub with one cluster of stars per skill. Stronger skills sit further out with bigger, brighter stars; faint red clusters are skills not yet shown.",
+      "desktop": {
+        "view_box": "0 0 1200 800",
+        "cx": 600,
+        "cy": 400,
+        "hub_r": 58,
+        "ring_base": 150,
+        "ring_span": 170,
+        "label_mode": "radial",
+        "label_gap": 20,
+        "wrap": 0
+      },
+      "mobile": {
+        "view_box": "0 0 420 420",
+        "cx": 210,
+        "cy": 214,
+        "hub_r": 34,
+        "ring_base": 72,
+        "ring_span": 105,
+        "label_mode": "below",
+        "label_gap": 15,
+        "wrap": 11
+      },
+      "items": [
+        {
+          "name": "Programming",
+          "strength": 0.95,
+          "angle": 269,
+          "examples": [
+            {
+              "name": "Sorted",
+              "line": "Local-first finance tracker for desktop, browser and Android.",
+              "url": "/projects/sorted",
+              "uses": [
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Volt",
+              "line": "57 games and an AI game builder on one Node process.",
+              "url": "/projects/volt",
+              "uses": [
+                "Prompt engineering",
+                "Harness building",
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Scribio",
+              "line": "Text to speech for Android, built on the phone.",
+              "url": "/projects/scribio",
+              "uses": [
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Systems design",
+          "strength": 0.62,
+          "angle": 320,
+          "examples": [
+            {
+              "name": "Sorted",
+              "line": "One app on three platforms, with no backend and no login.",
+              "url": "/projects/sorted",
+              "uses": [
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Volt",
+              "line": "A private games room for ten kids on a single Node process.",
+              "url": "/projects/volt",
+              "uses": [
+                "Prompt engineering",
+                "Harness building",
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "AI Workspace Hub",
+              "line": "Local AI infrastructure on a Raspberry Pi 5.",
+              "url": "/projects/ai-hub",
+              "uses": [
+                "Privacy-first build"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "UX and interface",
+          "strength": 0.55,
+          "angle": 163,
+          "examples": [
+            {
+              "name": "Know",
+              "line": "A privacy guide for people who are not technical.",
+              "url": "/projects/know",
+              "uses": [
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Omarchy Widgets",
+              "line": "A timesheet, OpenCode usage and an agent inbox at a glance.",
+              "url": "/projects/omarchy-widgets",
+              "uses": [
+                "Workflow automation",
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Scribio",
+              "line": "Built and used on a 4GB phone.",
+              "url": "/projects/scribio",
+              "uses": [
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Security and privacy",
+          "strength": 0.7,
+          "angle": 4,
+          "examples": [
+            {
+              "name": "Know",
+              "line": "Progress stays on the device. No account, no tracking.",
+              "url": "/projects/know",
+              "uses": [
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Sorted",
+              "line": "No backend, no cloud, no login.",
+              "url": "/projects/sorted",
+              "uses": [
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Volt",
+              "line": "No accounts, no email, no third party.",
+              "url": "/projects/volt",
+              "uses": [
+                "Prompt engineering",
+                "Harness building",
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Data",
+          "strength": 0.6,
+          "angle": 46,
+          "examples": [
+            {
+              "name": "Sorted",
+              "line": "Spending, bills and savings held on the device.",
+              "url": "/projects/sorted",
+              "uses": [
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Omarchy Widgets",
+              "line": "OpenCode usage collected across machines, locally.",
+              "url": "/projects/omarchy-widgets",
+              "uses": [
+                "Workflow automation",
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "AI Workspace Hub",
+              "line": "Ollama and SQLite on a Raspberry Pi 5.",
+              "url": "/projects/ai-hub",
+              "uses": [
+                "Privacy-first build"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Methods and tools",
+          "strength": 0.88,
+          "angle": 204,
+          "examples": [
+            {
+              "name": "Omarchy Widgets",
+              "line": "Written in OWL and published in the widget store.",
+              "url": "/projects/omarchy-widgets",
+              "uses": [
+                "Workflow automation",
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "AI Workspace Hub",
+              "line": "A self-hosted stack on a Raspberry Pi 5.",
+              "url": "/projects/ai-hub",
+              "uses": [
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "This CV",
+              "line": "Hugo, Git and GitHub Actions, published from Markdown.",
+              "url": "/cv/",
+              "uses": [
+                "Process and documentation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Technical writing",
+          "strength": 0.8,
+          "angle": 242,
+          "examples": [
+            {
+              "name": "Know",
+              "line": "A privacy guide with no jargon and a plan for the week.",
+              "url": "/projects/know",
+              "uses": [
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Volt",
+              "line": "A write-up covering how it works, testing and its limits.",
+              "url": "/projects/volt",
+              "uses": [
+                "Prompt engineering",
+                "Harness building",
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Sorted",
+              "line": "A write-up covering decisions, testing and what I would change.",
+              "url": "/projects/sorted",
+              "uses": [
+                "Process and documentation",
+                "Privacy-first build"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hands on",
+          "strength": 0.84,
+          "angle": 78,
+          "thinking": "Built my own house. Produced millions of litres of beverages. Sold and explained products to trade buyers and everyday customers. Comfortable with physical work, new tasks and responsibility."
+        },
+        {
+          "name": "User experience",
+          "strength": 0.72,
+          "angle": 150,
+          "thinking": "I have a keen sense for how people want to experience the product, what barriers limit adoption, and how something should feel and work."
+        },
+        {
+          "name": "Language",
+          "strength": 0.76,
+          "angle": 115,
+          "thinking": "Fluent English, conversational Spanish. Comfortable speaking in public. I can write clear documents for the audience in front of me, from notes and instructions to customer-facing copy."
+        },
+        {
+          "name": "Finance and accounts",
+          "strength": 0.5,
+          "angle": 25,
+          "thinking": "Working understanding of costing, pricing and cash planning from running a business. Not my strongest area, so I use good software and advice where needed."
+        },
+        {
+          "name": "Project execution",
+          "strength": 0.9,
+          "angle": 350,
+          "thinking": "From initial creative idea right through to execution and then maintenance and development beyond. Logically clearing barriers, pushing and iterating priorities, not letting projects slip, then launching on time."
+        },
+        {
+          "name": "Accessibility",
+          "gap": true,
+          "angle": 128,
+          "reach": 0.35,
+          "line": "Not yet shown in shipped work. Next: keyboard, focus and contrast audit."
+        },
+        {
+          "name": "Observability",
+          "gap": true,
+          "angle": 61,
+          "reach": 0.16,
+          "label_anchor": "end",
+          "label_dx": 8,
+          "line": "No production monitoring yet. Next: add logs, health checks and alerts to Volt."
+        },
+        {
+          "name": "User research",
+          "gap": true,
+          "angle": 184,
+          "reach": 0.3,
+          "line": "No user research in the projects yet. Next: test a flow with non-technical users."
+        },
+        {
+          "name": "Code review",
+          "gap": true,
+          "angle": 223,
+          "reach": 0.3,
+          "label_anchor": "start",
+          "line": "Solo builds only so far. Next: contribute a reviewed change to an open-source project."
+        },
+        {
+          "name": "Performance",
+          "gap": true,
+          "angle": 295,
+          "reach": 0.29,
+          "line": "Not measured yet. Next: profile the heaviest list or sync path and record timings."
+        },
+        {
+          "name": "Cloud infrastructure",
+          "gap": true,
+          "angle": 334,
+          "reach": 0.33,
+          "line": "Projects run locally or self-hosted. Next: deploy one service on a cloud host."
+        },
+        {
+          "name": "Testing",
+          "gap": true,
+          "angle": 99,
+          "reach": 0.25,
+          "line": "No automated tests shipped yet. Next: add a test suite to one project and record the results."
+        }
+      ]
+    },
+    {
+      "key": "knowledge",
+      "tab": "Knowledge",
+      "title": "Knowledge map",
+      "aria": "Knowledge map. A hub with one cluster of stars per way of thinking. Stronger ways sit further out with bigger, brighter stars; faint red clusters are gaps still to close.",
+      "desktop": {
+        "view_box": "0 0 1200 800",
+        "cx": 600,
+        "cy": 400,
+        "hub_r": 58,
+        "ring_base": 150,
+        "ring_span": 170,
+        "label_mode": "radial",
+        "label_gap": 20,
+        "wrap": 0
+      },
+      "mobile": {
+        "view_box": "0 0 420 420",
+        "cx": 210,
+        "cy": 214,
+        "hub_r": 34,
+        "ring_base": 72,
+        "ring_span": 105,
+        "label_mode": "below",
+        "label_gap": 15,
+        "wrap": 11
+      },
+      "items": [
+        {
+          "name": "Problem framing",
+          "strength": 0.88,
+          "angle": 273,
+          "thinking": "I start with questions, not tools: what problem is this, who has it and what does success look like for them? I pin down the smallest scope, the assumptions I am making and the ways it could fail before building anything."
+        },
+        {
+          "name": "Critical rationalism",
+          "strength": 0.82,
+          "angle": 316,
+          "thinking": "I treat ideas as guesses to be tested, not beliefs to defend. I look for hidden assumptions, the strongest counterargument and the most likely failure, and I change my mind when new evidence or a better argument arrives."
+        },
+        {
+          "name": "Error correction",
+          "strength": 0.86,
+          "angle": 345,
+          "thinking": "When something is wrong, I want the cause named rather than the symptom patched. I compare what happened with what I expected, correct the process that allowed it and write the lesson down so the next attempt starts better."
+        },
+        {
+          "name": "Root-cause analysis",
+          "strength": 0.74,
+          "angle": 24,
+          "thinking": "I keep asking why until the explanation reaches a cause I can point to, not a guess. A fix only counts once I can show why the problem happened and why the change prevents it."
+        },
+        {
+          "name": "Research and evidence",
+          "strength": 0.62,
+          "angle": 51,
+          "thinking": "I read primary sources and documentation before trusting a claim, especially when the cost of being wrong is high. I weigh arguments on their merits rather than the authority behind them, and I check that the gap I am filling is real."
+        },
+        {
+          "name": "Decision making",
+          "strength": 0.68,
+          "angle": 123,
+          "thinking": "I choose with the trade-offs in view: every decision should have a reason, and any deviation gets named and justified. Once the arguments are on the table, I commit rather than postponing the choice."
+        },
+        {
+          "name": "Systems thinking",
+          "strength": 0.7,
+          "angle": 156,
+          "thinking": "I look at how the parts affect each other and where a simple choice creates a later cost. I prefer fewer moving parts, and when I add one I want its trade-offs named rather than hidden."
+        },
+        {
+          "name": "Iterative learning",
+          "strength": 0.78,
+          "angle": 219,
+          "thinking": "I learn by building something real, using it and noticing what fails. Each pass should leave a better question, a clearer rule or a sharper understanding than the one before."
+        },
+        {
+          "name": "Threat modelling",
+          "gap": true,
+          "angle": 331,
+          "reach": 0.32,
+          "label_anchor": "end",
+          "line": "Privacy is a design habit, not yet a formal method. Next: write a threat model for one of my own systems."
+        },
+        {
+          "name": "Model evaluation",
+          "gap": true,
+          "angle": 13,
+          "reach": 0.27,
+          "line": "AI is used daily but not measured. Next: build a small eval set for one recurring task."
+        },
+        {
+          "name": "Statistical literacy",
+          "gap": true,
+          "angle": 87,
+          "reach": 0.29,
+          "line": "Decisions rely on reasoning and small samples. Next: measure one release before and after."
+        },
+        {
+          "name": "Licensing and data law",
+          "gap": true,
+          "angle": 158,
+          "reach": 0.19,
+          "label_anchor": "start",
+          "line": "Open-source and privacy choices are made case by case. Next: audit dependency licences and write a data note."
+        },
+        {
+          "name": "Incident response",
+          "gap": true,
+          "angle": 187,
+          "reach": 0.29,
+          "line": "No production incidents yet. Next: write a one-page response plan for a small self-hosted service."
+        },
+        {
+          "name": "Estimation",
+          "gap": true,
+          "angle": 249,
+          "reach": 0.25,
+          "line": "Builds are scoped by feel. Next: record estimate and actual for the next three tasks."
+        }
+      ]
+    },
+    {
+      "key": "idea",
+      "tab": "Ideas",
+      "title": "Ideas map",
+      "aria": "Ideas map. A hub with one cluster of stars per idea from my vault. More developed ideas sit further out; a solid halo marks an idea that has been built.",
+      "desktop": {
+        "view_box": "0 0 1200 800",
+        "cx": 600,
+        "cy": 400,
+        "hub_r": 58,
+        "ring_base": 120,
+        "ring_span": 190,
+        "label_mode": "radial",
+        "label_gap": 12,
+        "wrap": 22
+      },
+      "mobile": {
+        "view_box": "0 0 420 420",
+        "cx": 210,
+        "cy": 214,
+        "hub_r": 34,
+        "ring_base": 60,
+        "ring_span": 104,
+        "label_mode": "below",
+        "label_gap": 15,
+        "wrap": 11
+      },
+      "items": [
+        {
+          "name": "Crypto like cash",
+          "strength": 0.95,
+          "angle": 334.3,
+          "thinking": "A wallet that behaves like a banking app: transfer and spend come first, with buy and swap tucked away. It should feel as simple as paying with a card.",
+          "requires": [
+            "UX and interface",
+            "Security and privacy",
+            "Programming",
+            "Finance and accounts",
+            "Systems design"
+          ],
+          "sources": [
+            "projects/_ideas/next-level/Making crypto as simple as cash.md"
+          ],
+          "corpus": {
+            "score": 0.9,
+            "band": "high",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Theory of creativity",
+          "strength": 0.95,
+          "angle": 42.7,
+          "thinking": "A set of essays on the mind as a filter for possibilities: how ideas land, get selected and turn into knowledge.",
+          "requires": [
+            "Technical writing",
+            "Critical rationalism",
+            "Research and evidence",
+            "Systems thinking"
+          ],
+          "sources": [
+            "projects/_ideas/next-level/Infinite and finite creativity.md",
+            "projects/_ideas/next-level/The mind is a 'portal' to the multiverse.md"
+          ],
+          "corpus": {
+            "score": 0.9,
+            "band": "high",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Breaking AI tools",
+          "strength": 0.95,
+          "angle": 59.4,
+          "thinking": "An exploration of what breaks in AI tools, from prompts and context limits to token accounting and safety rules.",
+          "requires": [
+            "Security and privacy",
+            "Programming",
+            "Model evaluation",
+            "Critical rationalism"
+          ],
+          "sources": [
+            "projects/_ideas/next-level/Can I break it.md"
+          ],
+          "corpus": {
+            "score": 0.752,
+            "band": "high",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Future tech breakdown",
+          "strength": 0.95,
+          "angle": 72.0,
+          "thinking": "A list of imagined future technology, each broken down into components that could be built now.",
+          "requires": [
+            "Systems thinking",
+            "Problem framing",
+            "Technical writing",
+            "Research and evidence"
+          ],
+          "sources": [
+            "projects/_ideas/next-level/Just imagine what's possible.md"
+          ],
+          "corpus": {
+            "score": 0.754,
+            "band": "high",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Big problems map",
+          "strength": 0.95,
+          "angle": 178.5,
+          "thinking": "A plain map of the biggest problems worth working on: privacy, money, freedom for children, public understanding and knowledge creation.",
+          "requires": [
+            "Problem framing",
+            "Systems thinking",
+            "Research and evidence",
+            "Technical writing"
+          ],
+          "sources": [
+            "projects/_ideas/next-level/What are the big problems.md"
+          ],
+          "corpus": {
+            "score": 0.791,
+            "band": "high",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Multi-model hub",
+          "strength": 0.6,
+          "angle": 168.3,
+          "thinking": "A local hub that sends one question through several models and compares the answers side by side.",
+          "requires": [
+            "Systems design",
+            "Methods and tools",
+            "Model evaluation",
+            "Privacy-first build"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/AI Hub.md",
+            "_parked.md#Model fusion"
+          ],
+          "corpus": {
+            "score": 0.673,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Home command centre",
+          "strength": 0.6,
+          "angle": 192.1,
+          "thinking": "One private household dashboard for bills, spending, energy, diet, bookings, holidays and savings.",
+          "requires": [
+            "Data",
+            "Finance and accounts",
+            "UX and interface",
+            "Security and privacy",
+            "Programming",
+            "Systems design"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/A home manager RENAME.md",
+            "_parked.md#A home manager"
+          ],
+          "corpus": {
+            "score": 0.624,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Task-earning bot",
+          "strength": 0.6,
+          "angle": 267.5,
+          "thinking": "An autonomous bot that finds paid online tasks, completes them and manages its own wallet and accounts.",
+          "requires": [
+            "Workflow automation",
+            "Programming",
+            "Security and privacy",
+            "Finance and accounts",
+            "Incident response"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/Crypto Crawl/Ideas.md",
+            "_parked.md#Crypto task bot"
+          ],
+          "corpus": {
+            "score": 0.633,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Data exposure map",
+          "strength": 0.6,
+          "angle": 296.3,
+          "thinking": "A map of where personal details are exposed online, built from public accounts and breaches, with a click list to close accounts.",
+          "requires": [
+            "Security and privacy",
+            "Data",
+            "UX and interface",
+            "Programming",
+            "Licensing and data law"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/DigiFootprint (RENAME).md",
+            "_parked.md#DigiFootprint"
+          ],
+          "corpus": {
+            "score": 0.626,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Privacy switch map",
+          "strength": 0.95,
+          "angle": 302.1,
+          "thinking": "An interactive graph showing which companies hold which personal data, and how switching services changes the exposure.",
+          "requires": [
+            "Security and privacy",
+            "Data",
+            "UX and interface",
+            "Programming",
+            "Research and evidence"
+          ],
+          "sources": [
+            "projects/Know Graph/Ideas.md",
+            "_parked.md#Know Graph"
+          ],
+          "corpus": {
+            "score": 0.685,
+            "band": "high",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Annotate any page",
+          "strength": 0.3,
+          "angle": 327.6,
+          "thinking": "Draw on a web page as you read and turn the marks into linked notes that an agent can use as context.",
+          "requires": [
+            "UX and interface",
+            "Programming",
+            "Data",
+            "Privacy-first build",
+            "Accessibility"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/Edit the page.md"
+          ],
+          "corpus": {
+            "score": 0.562,
+            "band": "low",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Food inventory",
+          "strength": 0.6,
+          "angle": 48.1,
+          "thinking": "A private food inventory and shopping list that learns a store layout, scans receipts and barcodes, tracks dates and suggests recipes.",
+          "requires": [
+            "Data",
+            "UX and interface",
+            "Programming",
+            "Finance and accounts",
+            "User research",
+            "Accessibility"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/foody.md",
+            "_parked.md#Foody"
+          ],
+          "corpus": {
+            "score": 0.662,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Global situation",
+          "strength": 0.6,
+          "angle": 67.4,
+          "thinking": "A plain-language dashboard tracking global finance, conflict, migration and the stories behind the news.",
+          "requires": [
+            "Data",
+            "Research and evidence",
+            "Systems thinking",
+            "Technical writing",
+            "Programming"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/Global situation.md",
+            "_parked.md#Global situation"
+          ],
+          "corpus": {
+            "score": 0.666,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Report local issues",
+          "strength": 0.3,
+          "angle": 102.2,
+          "thinking": "A quick way to report a pothole, fly-tipping or graffiti with a photo, a map pin and a short description.",
+          "requires": [
+            "UX and interface",
+            "Programming",
+            "Data",
+            "Accessibility",
+            "Cloud infrastructure"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/gov.uk.ai/Ideas.md",
+            "_parked.md#gov.uk.ai"
+          ],
+          "corpus": {
+            "score": 0.612,
+            "band": "low",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Plant placement",
+          "strength": 0.6,
+          "angle": 123.7,
+          "thinking": "An app that reads a plant label, adds the light, temperature and moisture of a home or garden, and suggests where it will thrive.",
+          "requires": [
+            "UX and interface",
+            "Data",
+            "Programming",
+            "User research"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/House plant app.md",
+            "_parked.md#House plant app"
+          ],
+          "corpus": {
+            "score": 0.616,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Thinking coach",
+          "strength": 0.6,
+          "angle": 148.7,
+          "thinking": "A guided tool that teaches critical thinking by helping you make a guess, criticise it, test it and correct it.",
+          "requires": [
+            "Critical rationalism",
+            "UX and interface",
+            "Technical writing",
+            "Problem framing"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/Leap.md"
+          ],
+          "corpus": {
+            "score": 0.647,
+            "band": "medium",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Mega-mix builder",
+          "strength": 0.3,
+          "angle": 157.8,
+          "thinking": "Local software for building a seamless mix from a list of tracks.",
+          "requires": [
+            "Programming",
+            "UX and interface",
+            "Methods and tools",
+            "Data"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/Music mixer.md",
+            "_parked.md#Music mixer"
+          ],
+          "corpus": {
+            "score": 0.61,
+            "band": "low",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Thinking-first CV",
+          "strength": 0.95,
+          "angle": 196.5,
+          "thinking": "A CV that explains how I think and what I can do, not just where I have worked.",
+          "requires": [
+            "Technical writing",
+            "UX and interface",
+            "Process and documentation"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/My CV.md"
+          ],
+          "corpus": {
+            "score": 0.71,
+            "band": "high",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Privacy field guide",
+          "strength": 0.6,
+          "angle": 238.6,
+          "thinking": "A practical guide to reducing surveillance across devices, chips, signals, apps and terms, and to deciding what data should be allowed.",
+          "requires": [
+            "Security and privacy",
+            "Research and evidence",
+            "Technical writing",
+            "Threat modelling",
+            "Licensing and data law"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/no-eyes.md",
+            "_parked.md#No eyes"
+          ],
+          "corpus": {
+            "score": 0.66,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Agent job search",
+          "strength": 0.3,
+          "angle": 228.8,
+          "thinking": "An agent that searches for jobs matching a written profile and explains why each one fits.",
+          "requires": [
+            "Workflow automation",
+            "Methods and tools",
+            "Data",
+            "Prompt engineering",
+            "Privacy-first build"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/other shit.md",
+            "_parked.md#Job search agent"
+          ],
+          "corpus": {
+            "score": 0.612,
+            "band": "low",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Desktop context graph",
+          "strength": 0.6,
+          "angle": 313.6,
+          "thinking": "A desktop overlay that reads the active window and surfaces a small, explorable graph of related people, topics and ideas.",
+          "requires": [
+            "Systems design",
+            "Programming",
+            "UX and interface",
+            "Data",
+            "Code review"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/reach/First prompt.md",
+            "_parked.md#Reach, working title Nexus"
+          ],
+          "corpus": {
+            "score": 0.685,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Reading companion",
+          "strength": 0.3,
+          "angle": 304.7,
+          "thinking": "A reading tool that tests understanding, summarises key claims, tracks weak spots and suggests what to read next.",
+          "requires": [
+            "UX and interface",
+            "Data",
+            "Technical writing",
+            "Research and evidence"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/Review books etc RENAME.md",
+            "_parked.md#Review books"
+          ],
+          "corpus": {
+            "score": 0.615,
+            "band": "low",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Agent setup guide",
+          "strength": 0.3,
+          "angle": 14.8,
+          "thinking": "A beginner's guide and questionnaire for setting up an AI agent: install it, write its rules, set safety limits and keep it private.",
+          "requires": [
+            "Prompt engineering",
+            "Technical writing",
+            "Security and privacy",
+            "Process and documentation",
+            "UX and interface"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/Soul/Mam agent.md",
+            "_parked.md#Mum agent"
+          ],
+          "corpus": {
+            "score": 0.613,
+            "band": "low",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Terms and privacy",
+          "strength": 0.6,
+          "angle": 5.6,
+          "thinking": "A tool that summarises a service's terms and shows how the data collected changes as privacy settings are toggled.",
+          "requires": [
+            "Security and privacy",
+            "UX and interface",
+            "Data",
+            "Licensing and data law",
+            "Programming"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/T and Cs RENAME.md",
+            "_parked.md#Terms and Conditions summariser"
+          ],
+          "corpus": {
+            "score": 0.634,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Web page to audio",
+          "strength": 0.95,
+          "angle": 28.6,
+          "thinking": "An app that turns a web page into audio on a phone, with local voices and a playlist for longer listening.",
+          "requires": [
+            "Programming",
+            "UX and interface",
+            "Accessibility",
+            "Data",
+            "Privacy-first build"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/Voxit/ideas.md"
+          ],
+          "built_project": "Scribio",
+          "built": {
+            "name": "Scribio",
+            "url": "/projects/scribio"
+          },
+          "corpus": {
+            "score": 1.0,
+            "band": "high",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Personal admin agent",
+          "strength": 0.95,
+          "angle": 90.4,
+          "thinking": "An agent that runs recurring admin, money-saving and earning tasks under clear limits, with a simple record of what it did.",
+          "requires": [
+            "Prompt engineering",
+            "Harness building",
+            "Workflow automation",
+            "Finance and accounts",
+            "Security and privacy",
+            "Project execution"
+          ],
+          "sources": [
+            "projects/_ideas/spitball/_agent.md",
+            "_parked.md#me.md, daily brief"
+          ],
+          "corpus": {
+            "score": 0.71,
+            "band": "high",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Voice commands",
+          "strength": 0.6,
+          "angle": 88.8,
+          "thinking": "A local, always-listening assistant that turns spoken commands into notes, lists, searches and actions.",
+          "requires": [
+            "Programming",
+            "UX and interface",
+            "Security and privacy",
+            "Workflow automation",
+            "Model evaluation"
+          ],
+          "sources": [
+            "projects/Local Listener/Ideas.md",
+            "_parked.md#Local Listener"
+          ],
+          "corpus": {
+            "score": 0.645,
+            "band": "medium",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Personal dashboard",
+          "strength": 0.95,
+          "angle": 116.8,
+          "thinking": "A private dashboard that shows what needs doing now and surfaces interesting things to read, follow or try.",
+          "requires": [
+            "UX and interface",
+            "Data",
+            "Programming",
+            "Systems design"
+          ],
+          "sources": [
+            "projects/Personal OS/ideas.md"
+          ],
+          "corpus": {
+            "score": 0.721,
+            "band": "high",
+            "sources": 1
+          }
+        },
+        {
+          "name": "AI for beginners",
+          "strength": 0.95,
+          "angle": 162.6,
+          "thinking": "A self-running online course that teaches non-technical people how to use AI safely and practically.",
+          "requires": [
+            "Technical writing",
+            "UX and interface",
+            "Workflow automation",
+            "Finance and accounts",
+            "Security and privacy",
+            "Project execution"
+          ],
+          "sources": [
+            "projects/dumbAI/ideas.md"
+          ],
+          "corpus": {
+            "score": 0.727,
+            "band": "high",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Booking-led site",
+          "strength": 0.95,
+          "angle": 209.1,
+          "thinking": "A simple website for a small activity business: bookings, a waiting list, directions, photos, testimonials and a small shop.",
+          "requires": [
+            "UX and interface",
+            "Programming",
+            "Project execution",
+            "Finance and accounts",
+            "User research",
+            "Accessibility",
+            "Cloud infrastructure"
+          ],
+          "sources": [
+            "projects/Brightwoods/Ideas.md"
+          ],
+          "corpus": {
+            "score": 0.731,
+            "band": "high",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Instant photo feed",
+          "strength": 0.3,
+          "angle": 185.4,
+          "thinking": "A one-step way to publish a photo straight to a website.",
+          "requires": [
+            "UX and interface",
+            "Programming",
+            "Privacy-first build",
+            "Accessibility"
+          ],
+          "sources": [
+            "_parked.md#SnapFeed"
+          ],
+          "corpus": {
+            "score": 0.435,
+            "band": "low",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Language tutor",
+          "strength": 0.3,
+          "angle": 206.4,
+          "thinking": "A language app that teaches exactly what you want, in the way you want to learn it.",
+          "requires": [
+            "UX and interface",
+            "Data",
+            "User research",
+            "Programming",
+            "Accessibility"
+          ],
+          "sources": [
+            "_parked.md#mylingo"
+          ],
+          "corpus": {
+            "score": 0.438,
+            "band": "low",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Relay sensor data",
+          "strength": 0.3,
+          "angle": 251.3,
+          "thinking": "Use a decentralised relay network as transport for small sensor and telemetry readings.",
+          "requires": [
+            "Systems design",
+            "Security and privacy",
+            "Programming",
+            "Data",
+            "Methods and tools"
+          ],
+          "sources": [
+            "projects/nostr/nostr app.md",
+            "_parked.md#Nostr machine data"
+          ],
+          "corpus": {
+            "score": 0.58,
+            "band": "low",
+            "sources": 2
+          }
+        },
+        {
+          "name": "Idea-linking button",
+          "strength": 0.3,
+          "angle": 275.9,
+          "thinking": "A button that reads your notes, reading and media, finds distant connections and drafts a post.",
+          "requires": [
+            "Data",
+            "Research and evidence",
+            "Technical writing",
+            "Prompt engineering"
+          ],
+          "sources": [
+            "_parked.md#BANGER button"
+          ],
+          "corpus": {
+            "score": 0.471,
+            "band": "low",
+            "sources": 1
+          }
+        },
+        {
+          "name": "Instant donate",
+          "strength": 0.3,
+          "angle": 353.4,
+          "thinking": "A donate button on a website that creates a payment invoice on the page instead of linking away.",
+          "requires": [
+            "Programming",
+            "Security and privacy",
+            "UX and interface",
+            "Finance and accounts"
+          ],
+          "sources": [
+            "_parked.md#Donate button on the portfolio"
+          ],
+          "corpus": {
+            "score": 0.433,
+            "band": "low",
+            "sources": 1
+          }
+        }
+      ]
+    }
+  ]
+}

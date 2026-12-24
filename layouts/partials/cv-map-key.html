@@ -1,0 +1,13 @@
+{{- $key := .key -}}
+{{- $items := .items -}}
+{{- $rows := div (add (len $items) 1) 2 -}}
+<ul class="cv-map-key" style="--cv-key-rows: {{ $rows }}">
+  {{- range $i, $s := $items }}
+  <li class="cv-map-key__item{{ if $s.gap }} cv-map-key__item--gap{{ end }}">
+    <button type="button" class="cv-map-key__btn" data-skill="{{ $key }}-{{ $i }}" aria-controls="{{ $key }}-pop-{{ $i }}" aria-current="false">
+      <span class="cv-map-key__num" aria-hidden="true">{{ add $i 1 }}</span>
+      <span class="cv-map-key__name">{{ $s.name }}</span>
+    </button>
+  </li>
+  {{- end }}
+</ul>

@@ -1,0 +1,182 @@
+{{- /*
+  Skills map SVG. Called twice from cv.html: a wide radial map for desktop and
+  a taller elliptical one for phones. Each skill is a cluster of stars; its
+  strength sets the cluster's size, brightness and distance from the hub, and
+  its angle sets the direction relative to related entries. Entries flagged
+  gap are smaller, fainter red clusters marking gaps not yet shown, drawn
+  beneath the green clusters so they never cover them. key namespaces the
+  item and popup IDs. Optional
+  xScale/yScale stretch the layout into ellipses; wrap sets the maximum
+  characters per label line (0 keeps each label on one line).
+*/ -}}
+{{- $skills := .skills -}}
+{{- $mobile := .mobile -}}
+{{- $key := default "skill" .key -}}
+{{- $cx := .cx -}}{{- $cy := .cy -}}
+{{- $ringBase := .ringBase -}}{{- $ringSpan := .ringSpan -}}
+{{- $labelMode := .labelMode -}}
+{{- $xScale := float (default 1 .xScale) -}}
+{{- $yScale := float (default 1 .yScale) -}}
+{{- $labelGap := add (default 20 .labelGap) 0.0 -}}
+{{- $wrap := int (default 0 .wrap) -}}
+{{- /* Eight star clusters, each a different arrangement within the skill's radius. */ -}}
+{{- $skillPatterns := slice
+  (slice (dict "x" 0.0 "y" 0.0 "s" 0.24) (dict "x" -0.50 "y" -0.30 "s" 0.13) (dict "x" 0.45 "y" -0.42 "s" 0.12) (dict "x" -0.32 "y" 0.48 "s" 0.11) (dict "x" 0.55 "y" 0.35 "s" 0.10) (dict "x" 0.08 "y" -0.58 "s" 0.09))
+  (slice (dict "x" -0.10 "y" 0.05 "s" 0.23) (dict "x" -0.55 "y" -0.20 "s" 0.12) (dict "x" 0.35 "y" -0.50 "s" 0.13) (dict "x" 0.50 "y" 0.15 "s" 0.11) (dict "x" -0.25 "y" 0.55 "s" 0.10) (dict "x" 0.20 "y" 0.50 "s" 0.09) (dict "x" -0.50 "y" 0.25 "s" 0.08))
+  (slice (dict "x" 0.05 "y" -0.05 "s" 0.22) (dict "x" -0.45 "y" 0.30 "s" 0.13) (dict "x" 0.50 "y" 0.25 "s" 0.12) (dict "x" -0.35 "y" -0.45 "s" 0.11) (dict "x" 0.25 "y" -0.50 "s" 0.10) (dict "x" 0.05 "y" 0.58 "s" 0.09))
+  (slice (dict "x" -0.05 "y" 0.02 "s" 0.21) (dict "x" -0.55 "y" -0.10 "s" 0.13) (dict "x" 0.45 "y" -0.35 "s" 0.12) (dict "x" 0.55 "y" 0.30 "s" 0.11) (dict "x" -0.15 "y" 0.55 "s" 0.10) (dict "x" 0.15 "y" 0.10 "s" 0.16))
+  (slice (dict "x" 0.0 "y" 0.08 "s" 0.22) (dict "x" -0.50 "y" -0.25 "s" 0.12) (dict "x" 0.50 "y" -0.20 "s" 0.13) (dict "x" -0.35 "y" 0.42 "s" 0.10) (dict "x" 0.35 "y" 0.45 "s" 0.11) (dict "x" 0.0 "y" -0.58 "s" 0.09))
+  (slice (dict "x" 0.02 "y" 0.0 "s" 0.24) (dict "x" -0.52 "y" 0.20 "s" 0.12) (dict "x" 0.40 "y" -0.48 "s" 0.11) (dict "x" 0.55 "y" 0.22 "s" 0.10) (dict "x" -0.20 "y" -0.52 "s" 0.10) (dict "x" -0.42 "y" -0.05 "s" 0.09) (dict "x" 0.15 "y" 0.55 "s" 0.09))
+  (slice (dict "x" -0.02 "y" -0.04 "s" 0.23) (dict "x" -0.50 "y" -0.30 "s" 0.12) (dict "x" 0.48 "y" -0.28 "s" 0.13) (dict "x" 0.50 "y" 0.38 "s" 0.10) (dict "x" -0.48 "y" 0.38 "s" 0.11) (dict "x" 0.05 "y" 0.55 "s" 0.09))
+  (slice (dict "x" 0.0 "y" 0.04 "s" 0.22) (dict "x" -0.45 "y" -0.42 "s" 0.12) (dict "x" 0.35 "y" -0.50 "s" 0.11) (dict "x" 0.55 "y" 0.05 "s" 0.13) (dict "x" -0.55 "y" 0.10 "s" 0.11) (dict "x" 0.30 "y" 0.50 "s" 0.10) (dict "x" -0.30 "y" 0.48 "s" 0.09))
+-}}
+{{- /* Six smaller five-star clusters for gaps. */ -}}
+{{- $gapPatterns := slice
+  (slice (dict "x" 0.0 "y" 0.0 "s" 0.22) (dict "x" -0.60 "y" -0.35 "s" 0.14) (dict "x" 0.55 "y" -0.40 "s" 0.13) (dict "x" -0.30 "y" 0.62 "s" 0.12) (dict "x" 0.62 "y" 0.35 "s" 0.11))
+  (slice (dict "x" -0.08 "y" 0.05 "s" 0.21) (dict "x" -0.58 "y" 0.25 "s" 0.13) (dict "x" 0.35 "y" -0.55 "s" 0.14) (dict "x" 0.58 "y" 0.18 "s" 0.12) (dict "x" 0.05 "y" 0.62 "s" 0.11))
+  (slice (dict "x" 0.05 "y" -0.05 "s" 0.22) (dict "x" 0.55 "y" -0.35 "s" 0.13) (dict "x" -0.50 "y" -0.30 "s" 0.12) (dict "x" -0.45 "y" 0.48 "s" 0.11) (dict "x" 0.40 "y" 0.52 "s" 0.12))
+  (slice (dict "x" -0.04 "y" 0.02 "s" 0.21) (dict "x" -0.62 "y" -0.12 "s" 0.13) (dict "x" 0.52 "y" -0.18 "s" 0.12) (dict "x" 0.28 "y" 0.55 "s" 0.12) (dict "x" -0.35 "y" 0.55 "s" 0.11))
+  (slice (dict "x" 0.0 "y" 0.06 "s" 0.22) (dict "x" -0.52 "y" -0.45 "s" 0.13) (dict "x" 0.50 "y" -0.42 "s" 0.12) (dict "x" 0.60 "y" 0.22 "s" 0.11) (dict "x" -0.35 "y" 0.50 "s" 0.11))
+  (slice (dict "x" 0.03 "y" -0.03 "s" 0.21) (dict "x" -0.55 "y" 0.18 "s" 0.13) (dict "x" 0.18 "y" -0.60 "s" 0.12) (dict "x" 0.60 "y" 0.30 "s" 0.12) (dict "x" -0.28 "y" 0.55 "s" 0.11))
+-}}
+{{- $orbits := slice 0.34 0.67 1.0 -}}
+{{- $skillIndex := 0 -}}
+{{- $gapIndex := 0 -}}
+{{- /* Draw gaps first, then the green skills on top. */ -}}
+{{- $order := slice -}}
+{{- range $i, $s := $skills -}}
+  {{- if and (isset $s "gap") $s.gap -}}{{- $order = $order | append $i -}}{{- end -}}
+{{- end -}}
+{{- range $i, $s := $skills -}}
+  {{- if not (and (isset $s "gap") $s.gap) -}}{{- $order = $order | append $i -}}{{- end -}}
+{{- end -}}
+<svg class="cv-map {{ if .mobile }}cv-map--mobile{{ else }}cv-map--desktop{{ end }} cv-map--{{ $key }}" viewBox="{{ .viewBox }}" role="group" aria-label="{{ .aria }}">
+  {{- range $f := $orbits }}
+  {{- $orbit := add $ringBase (mul $f $ringSpan) }}
+  <ellipse class="cv-map__orbit" cx="{{ printf "%.1f" $cx }}" cy="{{ printf "%.1f" $cy }}" rx="{{ printf "%.1f" (mul $orbit $xScale) }}" ry="{{ printf "%.1f" (mul $orbit $yScale) }}" aria-hidden="true"></ellipse>
+  {{- end }}
+  {{- range $oi, $idx := $order }}
+  {{- $i := $idx }}
+  {{- $s := index $skills $i }}
+  {{- $isGap := false }}
+  {{- if isset $s "gap" }}{{ $isGap = $s.gap }}{{ end }}
+  {{- $isBuilt := false }}
+  {{- if isset $s "built" }}{{ if $s.built }}{{ $isBuilt = true }}{{ end }}{{ end }}
+  {{- $st := 0.5 }}
+  {{- if $isGap }}
+    {{- $st = float (default 0.3 $s.reach) }}
+  {{- else if isset $s "strength" }}
+    {{- $st = float $s.strength }}
+  {{- else if isset $s "level" }}
+    {{- $st = div (float $s.level) 3.0 }}
+  {{- end }}
+  {{- /* Bhaskara approximation, since Hugo v0.128 has no math.Sin or math.Cos. */ -}}
+  {{- $ang := int (default 0 $s.angle) }}
+  {{- $ang = int (mod (add $ang 720) 360) }}
+  {{- $base := $ang }}
+  {{- $sign := 1.0 }}
+  {{- if gt $ang 180 }}
+    {{- $base = sub $ang 180 }}
+    {{- $sign = -1.0 }}
+  {{- end }}
+  {{- $bf := float $base }}
+  {{- $p := mul $bf (sub 180.0 $bf) }}
+  {{- $uy := div (mul (mul $sign 4.0) $p) (sub 40500.0 $p) }}
+  {{- $ca := int (mod (add $ang 90) 360) }}
+  {{- $cb := $ca }}
+  {{- $csign := 1.0 }}
+  {{- if gt $ca 180 }}
+    {{- $cb = sub $ca 180 }}
+    {{- $csign = -1.0 }}
+  {{- end }}
+  {{- $cbf := float $cb }}
+  {{- $cp := mul $cbf (sub 180.0 $cbf) }}
+  {{- $ux := div (mul (mul $csign 4.0) $cp) (sub 40500.0 $cp) }}
+  {{- $r := cond $isGap 15.0 (add 16.0 (mul $st 23.0)) }}
+  {{- $ring := add $ringBase (mul $st $ringSpan) }}
+  {{- $x := add $cx (mul (mul $ring $ux) $xScale) }}
+  {{- $y := add $cy (mul (mul $ring $uy) $yScale) }}
+  {{- $lx := $x }}
+  {{- $ly := add $y (add $r $labelGap) }}
+  {{- $anchor := "middle" }}
+  {{- if eq $labelMode "radial" }}
+    {{- $lr := add $ring (add $r 14) }}
+    {{- $lx = add $cx (mul (mul $lr $ux) $xScale) }}
+    {{- $ly = add $cy (mul (mul $lr $uy) $yScale) }}
+    {{- if gt $ux 0.3 }}{{ $anchor = "start" }}{{ else if lt $ux -0.3 }}{{ $anchor = "end" }}{{ end }}
+    {{- if isset $s "label_anchor" }}{{ $anchor = $s.label_anchor }}{{ end }}
+    {{- if isset $s "label_dx" }}{{ $lx = add $lx (float $s.label_dx) }}{{ end }}
+    {{- if isset $s "label_dy" }}{{ $ly = add $ly (float $s.label_dy) }}{{ end }}
+  {{- end }}
+  {{- $lines := slice $s.name }}
+  {{- if gt $wrap 0 }}
+    {{- $out := "" }}{{- $cur := "" }}
+    {{- range $w := split $s.name " " }}
+      {{- if eq $cur "" }}
+        {{- $cur = $w }}
+      {{- else if le (add (len $cur) (add 1 (len $w))) $wrap }}
+        {{- $cur = printf "%s %s" $cur $w }}
+      {{- else }}
+        {{- $out = printf "%s%s\n" $out $cur }}
+        {{- $cur = $w }}
+      {{- end }}
+    {{- end }}
+    {{- $out = printf "%s%s" $out $cur }}
+    {{- $lines = split $out "\n" }}
+  {{- end }}
+  {{- $pattern := slice }}
+  {{- if $isGap }}
+    {{- $pattern = index $gapPatterns (mod $gapIndex (len $gapPatterns)) }}
+    {{- $gapIndex = add $gapIndex 1 }}
+  {{- else }}
+    {{- $pattern = index $skillPatterns (mod $skillIndex (len $skillPatterns)) }}
+    {{- $skillIndex = add $skillIndex 1 }}
+  {{- end }}
+  {{- /* A short tether from the cluster to its label, so each label clearly
+         belongs to one group without changing the radial layout. */ -}}
+  {{- $leaderX1 := $x -}}
+  {{- $leaderY1 := $y -}}
+  {{- $leaderX2 := $lx -}}
+  {{- $leaderY2 := $ly -}}
+  {{- if eq $labelMode "below" }}
+    {{- $leaderY1 = add $y (add (mul $r 0.82) 3.0) -}}
+    {{- $leaderY2 = sub $ly 7.0 -}}
+  {{- else }}
+    {{- $startOut := add (mul $r 0.82) 3.0 -}}
+    {{- $leaderX1 = add $x (mul $ux $startOut) -}}
+    {{- $leaderY1 = add $y (mul $uy $startOut) -}}
+    {{- $endPad := 3.0 -}}
+    {{- if eq $anchor "middle" }}{{ $endPad = 10.0 }}{{ end -}}
+    {{- $leaderX2 = sub $lx (mul $ux $endPad) -}}
+    {{- $leaderY2 = sub $ly (mul $uy $endPad) -}}
+  {{- end }}
+  <g class="cv-map__item{{ if $isGap }} cv-map__item--gap{{ end }}{{ if $isBuilt }} cv-map__item--built{{ end }}" data-skill="{{ $key }}-{{ $i }}" tabindex="0" role="button" aria-current="false" aria-controls="{{ $key }}-pop-{{ $i }}" aria-label="{{ $s.name }}{{ if $isGap }} (gap){{ end }}{{ if $isBuilt }}. Built as {{ $s.built.name }}{{ end }}">
+    <line class="cv-map__edge{{ if $isGap }} cv-map__edge--gap{{ end }}" x1="{{ printf "%.1f" $cx }}" y1="{{ printf "%.1f" $cy }}" x2="{{ printf "%.1f" $x }}" y2="{{ printf "%.1f" $y }}" style="{{ if $isGap }}stroke-width: 1.0; opacity: 0.30{{ else }}stroke-width: {{ printf "%.1f" (add 1.0 (mul $st 2.6)) }}; opacity: {{ printf "%.2f" (add 0.14 (mul $st 0.36)) }}{{ end }}"></line>
+    <circle class="cv-map__hit" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ printf "%.1f" (cond $isGap (add $r 16.0) (add $r 14.0)) }}"></circle>
+    <circle class="cv-map__cluster-ring{{ if $isGap }} cv-map__cluster-ring--gap{{ end }}" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ printf "%.1f" $r }}" aria-hidden="true"></circle>
+    {{- if $isBuilt }}
+    <circle class="cv-map__built-ring" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ printf "%.1f" (add $r 5.0) }}" aria-hidden="true"></circle>
+    {{- end }}
+    <line class="cv-map__leader{{ if $isGap }} cv-map__leader--gap{{ end }}" x1="{{ printf "%.1f" $leaderX1 }}" y1="{{ printf "%.1f" $leaderY1 }}" x2="{{ printf "%.1f" $leaderX2 }}" y2="{{ printf "%.1f" $leaderY2 }}"></line>
+    <g class="cv-map__stars{{ if $isGap }} cv-map__stars--gap{{ end }}"{{ if not $isGap }} style="opacity: {{ printf "%.2f" (add 0.68 (mul $st 0.32)) }}"{{ end }}>
+      {{- range $si, $star := $pattern }}
+      {{- $sr := mul $r $star.s }}
+      {{- $dur := add 1.9 (mul (mod (add $si (mul $i 2)) 5) 0.34) }}
+      {{- $delay := add 0.2 (mul (mod (add (mul $si 3) $i) 7) 0.45) }}
+      <circle class="cv-map__star{{ if $isGap }} cv-map__star--gap{{ end }}" cx="{{ printf "%.1f" (add $x (mul $r $star.x)) }}" cy="{{ printf "%.1f" (add $y (mul $r $star.y)) }}" r="{{ printf "%.1f" $sr }}" style="animation-duration: {{ printf "%.2f" $dur }}s; animation-delay: -{{ printf "%.2f" $delay }}s;"></circle>
+      {{- end }}
+    </g>
+    <text class="cv-map__label{{ if $isGap }} cv-map__label--gap{{ end }}" x="{{ printf "%.1f" $lx }}" y="{{ printf "%.1f" $ly }}" text-anchor="{{ $anchor }}">
+      {{- range $li, $line := $lines }}
+      <tspan x="{{ printf "%.1f" $lx }}"{{ if eq $li 0 }} dy="0.35em"{{ else }} dy="1.15em"{{ end }}>{{ $line }}</tspan>
+      {{- end }}
+    </text>
+    {{- if $mobile }}
+    <circle class="cv-map__num{{ if $isGap }} cv-map__num--gap{{ end }}" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ if $isGap }}9{{ else }}11.5{{ end }}" aria-hidden="true"></circle>
+    <text class="cv-map__numtxt{{ if $isGap }} cv-map__numtxt--gap{{ end }}" x="{{ printf "%.1f" $x }}" y="{{ printf "%.1f" $y }}" dy="0.36em" text-anchor="middle" aria-hidden="true">{{ add $i 1 }}</text>
+    {{- end }}
+  </g>
+  {{- end }}
+  <circle class="cv-map__hub-ring" cx="{{ printf "%.1f" $cx }}" cy="{{ printf "%.1f" $cy }}" r="{{ add .hubR 10 }}" aria-hidden="true"></circle>
+  <circle class="cv-map__hub" cx="{{ printf "%.1f" $cx }}" cy="{{ printf "%.1f" $cy }}" r="{{ .hubR }}"></circle>
+</svg>

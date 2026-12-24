@@ -1,0 +1,38 @@
+{{- $key := .key -}}
+{{- $items := .items -}}
+{{- range $i, $s := $items }}
+<div class="cv-skill-pop{{ if $s.gap }} cv-skill-pop--gap{{ end }}{{ if $s.built }} cv-skill-pop--built{{ end }}" id="{{ $key }}-pop-{{ $i }}" data-skill-pop="{{ $key }}-{{ $i }}" role="region" aria-label="{{ if $s.gap }}Next step for {{ $s.name }}{{ else if eq $key "knowledge" }}How I think about {{ $s.name }}{{ else if eq $key "idea" }}Idea: {{ $s.name }}{{ else }}Work behind {{ $s.name }}{{ end }}" hidden>
+  <div class="cv-skill-pop__head">
+    <h3 class="cv-skill-pop__name">{{ $s.name }}</h3>
+    {{ if $s.gap }}<span class="cv-skill-pop__tag">Gap</span>{{ end }}
+    {{ if $s.built }}<span class="cv-skill-pop__tag cv-skill-pop__tag--built">Built</span>{{ end }}
+  </div>
+  {{ if $s.gap }}
+  <p class="cv-skill-pop__line">{{ $s.line }}</p>
+  {{ else }}
+  {{ with $s.thinking }}<p class="cv-skill-pop__line">{{ . }}</p>{{ end }}
+  {{ with $s.built }}<p class="cv-skill-pop__built"><a href="{{ .url }}">Built as {{ .name }}</a></p>{{ end }}
+  {{ with $s.requires }}
+  <p class="cv-skill-pop__sub">Skills it would need</p>
+  <ul class="cv-skill-req">
+    {{ range . }}<li class="cv-skill-req__item">{{ . }}</li>{{ end }}
+  </ul>
+  {{ end }}
+  {{ with $s.examples }}
+  <ul class="cv-skill-list">
+    {{ range . }}
+    <li class="cv-skill-list__item">
+      {{ if .url }}
+      <span class="cv-skill-list__name">{{ .name }}</span>
+      {{ else }}
+      <span class="cv-todo">{{ .name }}</span>
+      {{ end }}
+      {{ with .line }}<span class="cv-skill-list__line">{{ . }}</span>{{ end }}
+      {{ with .uses }}<span class="cv-skill-list__uses">{{ delimit . " · " }}</span>{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+  {{ end }}
+</div>
+{{- end }}

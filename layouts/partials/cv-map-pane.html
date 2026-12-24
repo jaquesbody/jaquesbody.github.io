@@ -1,0 +1,41 @@
+{{- $map := . -}}
+{{- $key := $map.key -}}
+<div class="cv-map-wrap" id="{{ $key }}-map-pane" data-map-pane="{{ $key }}" role="tabpanel" aria-labelledby="map-tab-{{ $key }}"{{ if ne $key "skills" }} hidden{{ end }}>
+  <div class="cv-map-stage">
+    {{ partial "cv-map.html" (dict
+      "skills" $map.items
+      "key" $key
+      "mobile" false
+      "viewBox" $map.desktop.view_box
+      "cx" $map.desktop.cx
+      "cy" $map.desktop.cy
+      "hubR" $map.desktop.hub_r
+      "ringBase" $map.desktop.ring_base
+      "ringSpan" $map.desktop.ring_span
+      "labelMode" $map.desktop.label_mode
+      "labelGap" $map.desktop.label_gap
+      "wrap" $map.desktop.wrap
+      "aria" $map.aria
+    ) }}
+    {{ partial "cv-map.html" (dict
+      "skills" $map.items
+      "key" $key
+      "mobile" true
+      "viewBox" $map.mobile.view_box
+      "cx" $map.mobile.cx
+      "cy" $map.mobile.cy
+      "hubR" $map.mobile.hub_r
+      "ringBase" $map.mobile.ring_base
+      "ringSpan" $map.mobile.ring_span
+      "labelMode" $map.mobile.label_mode
+      "labelGap" $map.mobile.label_gap
+      "wrap" $map.mobile.wrap
+      "aria" $map.aria
+    ) }}
+    {{ partial "cv-popups.html" (dict "items" $map.items "key" $key) }}
+  </div>
+  {{- if eq $key "idea" }}
+  <p class="cv-map-note">ideas are fed directly from my corpus of notes, their prominence is based on note maturity, length and cross-vault mentions</p>
+  {{- end }}
+  {{ partial "cv-map-key.html" (dict "items" $map.items "key" $key) }}
+</div>
