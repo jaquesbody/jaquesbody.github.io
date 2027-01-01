@@ -21,7 +21,7 @@ links:
   - text: "jaquesbody.github.io"
     url: "https://jaquesbody.github.io"
     icon: "web"
-updated: "December 2026"
+updated: "January 2027"
 profile: |
   Creating new ideas, in both theory and the built world is what I love doing. And super charging with technology is just fun and exciting.
 
@@ -35,12 +35,14 @@ skills:
     desc: "I define the job before building in Markdown: who it is for, the problem, what must work, what is out of scope, and the limits. I reuse prompt templates, skills files and project notes so the agent starts with clear context, which cuts retries and wasted tokens."
   - name: "Harness building"
     desc: "For bigger tasks I run the agent inside written rules: AGENTS and skill files, which files to load for each job, what can change, cost limits, stop rules, and a handoff note when context runs out. Used in OpenCode workflows with local shell checks."
+  - name: "Local AI deployment"
+    desc: "I run a private LLM on an 8GB laptop with no GPU: llama.cpp serves a quantised 8B model with a 32k context and an OpenAI-compatible API. Open WebUI runs in rootless Podman behind one account, published only on Tailscale, with 10-minute SQLite backups and chat sync across Linux and Android."
   - name: "Workflow automation"
     desc: "I write small local Bash/Python scripts that check project files and report what is due, what changed and what needs attention. Plain file checks and git state, no model, no network."
   - name: "Process and documentation"
     desc: "I keep briefs, decisions, audits and session notes in Markdown next to the work, with Git for history. It leaves a clear record of why choices were made and lets the next session start from evidence, not memory."
   - name: "Privacy-first build"
-    desc: "I build local-first by default: static HTML/CSS/JS, localStorage/JSON/SQLite where needed, no backend, no account and no tracking unless there is a real need. When a third-party service is needed, I name the trade-off before using it."
+    desc: "I build local-first by default: static HTML/CSS/JS, localStorage/JSON/SQLite and local models where needed, no backend, no account and no tracking unless there is a real need. When a third-party service is needed, I name the trade-off before using it."
 practical:
   - name: "Hands on"
     desc: "Built my own house. Produced millions of litres of beverages. Sold and explained products to trade buyers and everyday customers. Comfortable with physical work, new tasks and responsibility."
@@ -77,6 +79,10 @@ education:
     org: "UK university"
     body: "Interdisciplinary degree across biology, physics and chemistry. Built a broad scientific base, quantitative reasoning and practical lab skills."
 work:
+  - name: "Local AI"
+    year: "2027"
+    line: "Private local AI on an 8GB laptop. llama.cpp serves a quantised model; Open WebUI adds one account, local backups and chat sync with Android over Tailscale."
+    url: "/projects/ai-hub"
   - name: "Sorted"
     year: "2026"
     line: "Local-first finance tracker for desktop, browser and Android. One codebase, no backend, no login, MIT licence. Spending data stays on the device."
@@ -107,9 +113,9 @@ stack:
   - label: "Build and publish"
     items: "Hugo, Git, GitHub Actions, GitHub Pages."
   - label: "Systems"
-    items: "Linux (Omarchy/Arch, Fedora), Termux, Raspberry Pi 5, Tailscale, Syncthing, SSH."
+    items: "Linux (Omarchy/Arch, Fedora), Termux, Raspberry Pi 5, Tailscale, Podman, Syncthing, SSH."
   - label: "AI"
-    items: "OpenCode, agentic workflows, Ollama, routstrd."
+    items: "OpenCode, agentic workflows, llama.cpp, Open WebUI, Ollama, routstrd."
   - label: "Tools"
     items: "Markdown, Bash, Python, SQLite, Obsidian, Proton, NextDNS."
   - label: "Adjacent"

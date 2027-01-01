@@ -17,6 +17,6 @@ I am fully aware of my limitations. I am not a front or backend developer. I am 
 
 I love being a novice with limited hardware (8GB of RAM can go far) as my output will only get better. Continuously wanting to learn, accountability and having fun in the process is the way.
 
-**Technical note:** everything you see has been vibe-coded using free tier AI: namely via Brave Leo (Claude Haiku, GLM) and OpenCode (Deepseek v4) let loose on Omarchy. No GPU beyond a laptop, an Android phone and a Raspberry Pi 5. Just the right problems.
+**Technical note:** everything you see has been vibe-coded using free or local AI: Brave Leo (Claude Haiku, GLM), OpenCode (Deepseek v4) and a local llama.cpp model through Open WebUI. No GPU beyond a laptop, an Android phone and a Raspberry Pi 5. Just the right problems.
 
 Just wait.

@@ -102,8 +102,8 @@
               ]
             },
             {
-              "name": "AI Workspace Hub",
-              "line": "Local AI infrastructure on a Raspberry Pi 5.",
+              "name": "Local AI",
+              "line": "Private local AI workspace on an 8GB laptop, shared with Android over Tailscale.",
               "url": "/projects/ai-hub",
               "uses": [
                 "Privacy-first build"
@@ -207,8 +207,8 @@
               ]
             },
             {
-              "name": "AI Workspace Hub",
-              "line": "Ollama and SQLite on a Raspberry Pi 5.",
+              "name": "Local AI",
+              "line": "Local chat history in SQLite, snapshotted every ten minutes into local backups.",
               "url": "/projects/ai-hub",
               "uses": [
                 "Privacy-first build"
@@ -232,8 +232,8 @@
               ]
             },
             {
-              "name": "AI Workspace Hub",
-              "line": "A self-hosted stack on a Raspberry Pi 5.",
+              "name": "Local AI",
+              "line": "llama.cpp, Open WebUI in rootless Podman and scheduled SQLite backups.",
               "url": "/projects/ai-hub",
               "uses": [
                 "Privacy-first build"
@@ -281,6 +281,40 @@
               "uses": [
                 "Process and documentation",
                 "Privacy-first build"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Local AI",
+          "strength": 0.72,
+          "angle": 281,
+          "examples": [
+            {
+              "name": "llama.cpp",
+              "line": "Local OpenAI-compatible API on an 8GB laptop: quantised 8B model, 32k context and no GPU.",
+              "url": "/projects/ai-hub",
+              "uses": [
+                "Local AI deployment",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "Open WebUI",
+              "line": "Rootless Podman chat with one account, Tailscale-only access and desktop to Android sync.",
+              "url": "/projects/ai-hub",
+              "uses": [
+                "Local AI deployment",
+                "Privacy-first build"
+              ]
+            },
+            {
+              "name": "llama-chat-backup",
+              "line": "SQLite snapshots every ten minutes, kept locally for rollback.",
+              "url": "/projects/ai-hub",
+              "uses": [
+                "Local AI deployment",
+                "Workflow automation"
               ]
             }
           ]
@@ -451,14 +485,14 @@
           "angle": 331,
           "reach": 0.32,
           "label_anchor": "end",
-          "line": "Privacy is a design habit, not yet a formal method. Next: write a threat model for one of my own systems."
+          "line": "Privacy is a design habit, not yet a formal method. Next: write a threat model for the local AI stack."
         },
         {
           "name": "Model evaluation",
           "gap": true,
           "angle": 13,
           "reach": 0.27,
-          "line": "AI is used daily but not measured. Next: build a small eval set for one recurring task."
+          "line": "AI now runs locally and in the cloud, but quality is not measured. Next: build a small eval set and compare the local model with a cloud model on one repeated task."
         },
         {
           "name": "Statistical literacy",
@@ -553,12 +587,13 @@
           ],
           "sources": [
             "projects/_ideas/next-level/Infinite and finite creativity.md",
-            "projects/_ideas/next-level/The mind is a 'portal' to the multiverse.md"
+            "projects/_ideas/next-level/The mind is a 'portal' to the multiverse.md",
+            "projects/_ideas/next-level/Knowledge creation.md"
           ],
           "corpus": {
-            "score": 0.9,
+            "score": 1.0,
             "band": "high",
-            "sources": 2
+            "sources": 3
           }
         },
         {
